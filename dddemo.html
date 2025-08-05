@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Concern Inbox</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/feather-icons/4.29.0/feather.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: #f3f4f6;
+            min-height: 100vh;
+        }
+
+        .container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Improved Sidebar */
+        .sidebar {
+            width: 256px;
+            background-color: white;
+            height: 100vh;
+            position: fixed;
+            left: 0;
+            border-right: 1px solid #e5e7eb;
+            padding: 1rem;
+            z-index: 20;
+            transition: transform 0.3s ease;
+        }
+
+        .logo {
+            width: 100%;
+            height: 50px;
+            background-color: #e5e7eb;
+            margin-bottom: 2rem;
+            border-radius: 4px;
+        }
+
+        /* Enhanced Navigation */
+        .nav-button {
+            width: 100%;
+            text-align: left;
+            padding: 0.75rem 1rem;
+            border: none;
+            background: none;
+            border-radius: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            cursor: pointer;
+            margin-bottom: 0.5rem;
+            font-size: 0.9375rem;
+            transition: background-color 0.2s ease;
+        }
+
+        .nav-button:hover {
+            background-color: #f3f4f6;
+        }
+
+        /* Improved Main Content Area */
+        .main-content {
+            margin-left: 256px;
+            flex: 1;
+            transition: margin-left 0.3s ease;
+            max-width: 100%;
+        }
+
+        /* Enhanced Top Bar */
+        .top-bar {
+            background-color: white;
+            padding: 1rem;
+            border-bottom: 1px solid #e5e7eb;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            gap: 1rem;
+        }
+
+        .search-box {
+            flex: 1;
+            max-width: 600px;
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 0.5rem 0.75rem 0.5rem 2.5rem;
+            border: 1px solid #e5e7eb;
+            border-radius: 0.375rem;
+            font-size: 0.875rem;
+        }
+
+        .search-box i {
+            position: absolute;
+            left: 0.75rem;
+            color: #6b7280;
+        }
+
+        /* Enhanced User Info */
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.5rem;
+            border-radius: 0.375rem;
+            background-color: #f9fafb;
+        }
+
+        .user-avatar {
+            width: 32px;
+            height: 32px;
+            background-color: #e5e7eb;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .user-details {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .user-name {
+            font-weight: 500;
+            font-size: 0.875rem;
+        }
+
+        .user-role {
+            font-size: 0.75rem;
+            color: #6b7280;
+        }
+
+        /* Enhanced Content Area */
+        .content-area {
+            padding: 1.5rem;
+        }
+
+        .concerns-list {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .concern-item {
+            background-color: white;
+            border-radius: 0.5rem;
+            padding: 1rem;
+            display: flex;
+            gap: 1rem;
+            border: 1px solid #e5e7eb;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .concern-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .concern-content {
+            flex: 1;
+        }
+
+        .concern-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 0.5rem;
+            gap: 1rem;
+        }
+
+        .concern-subject {
+            font-size: 1rem;
+            font-weight: 500;
+        }
+
+        .status-badge {
+            padding: 0.25rem 0.5rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            text-transform: capitalize;
+        }
+
+        .status-new { background-color: #dbeafe; color: #1e40af; }
+        .status-review { background-color: #fef3c7; color: #92400e; }
+        .status-rejected { background-color: #fee2e2; color: #991b1b; }
+
+        /* Improved Sidebar Toggle */
+        .sidebar-toggle {
+            position: absolute;
+            right: -40px;
+            top: 20px;
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-left: none;
+            padding: 8px;
+            cursor: pointer;
+            border-radius: 0 4px 4px 0;
+            box-shadow: 2px 0 4px rgba(0,0,0,0.1);
+            display: none;
+        }
+
+        /* Enhanced Responsive Design */
+        @media (max-width: 1024px) {
+            .concern-header {
+                flex-direction: column;
+            }
+            
+            .status-badge {
+                align-self: flex-start;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                transform: translateX(-100%);
+            }
+
+            .sidebar.active {
+                transform: translateX(0);
+            }
+
+            .main-content {
+                margin-left: 0;
+            }
+
+            .sidebar-toggle {
+                display: block;
+            }
+
+            .top-bar {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .search-box {
+                max-width: none;
+            }
+
+            .user-info {
+                justify-content: flex-end;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .content-area {
+                padding: 1rem;
+            }
+
+            .concern-item {
+                flex-direction: column;
+            }
+
+            .user-info {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+        }
+
+        /* Overlay for mobile sidebar */
+        .sidebar-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 15;
+        }
+
+        .sidebar-overlay.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="sidebar-overlay" id="sidebar-overlay" onclick="toggleSidebar()"></div>
+        <div class="sidebar" id="sidebar">
+            <button class="sidebar-toggle" onclick="toggleSidebar()" title="Toggle Sidebar">
+                <i data-feather="chevron-left" id="toggle-icon"></i>
+            </button>
+            <div class="logo"></div>
+            <nav>
+                <button class="nav-button">
+                    <i data-feather="bell"></i> Inbox
+                </button>
+            </nav>
+        </div>
+
+        <div class="main-content" id="main-content">
+            <div class="top-bar">
+                <div class="search-box">
+                    <i data-feather="search"></i>
+                    <input type="text" placeholder="Search concerns..." onkeyup="filterConcerns(this.value)">
+                </div>
+                <div class="user-info">
+                    <div class="user-avatar">
+                        <i data-feather="user" size="20"></i>
+                    </div>
+                    <div class="user-details">
+                        <span class="user-name">John Admin</span>
+                        <span class="user-role">Administrator</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-area">
+                <div id="inbox" class="concerns-list"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize Feather icons
+        feather.replace();
+
+        // Toggle sidebar with overlay
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('sidebar-overlay');
+            const toggleIcon = document.getElementById('toggle-icon');
+            
+            sidebar.classList.toggle('active');
+            overlay.classList.toggle('active');
+            
+            // Change icon based on sidebar state
+            if (sidebar.classList.contains('active')) {
+                toggleIcon.setAttribute('data-feather', 'chevron-left');
+            } else {
+                toggleIcon.setAttribute('data-feather', 'chevron-right');
+            }
+            
+            feather.replace();
+        }
+
+        // Sample concerns data
+        const concerns = [
+            {
+                id: 1,
+                name: "John Doe",
+                subject: "Course Registration Issue",
+                status: "new",
+                timestamp: new Date().getTime() - 1000 * 60 * 30
+            },
+            {
+                id: 2,
+                name: "Jane Smith",
+                subject: "Technical Support Needed",
+                status: "review",
+                timestamp: new Date().getTime() - 1000 * 60 * 60 * 2
+            },
+            {
+                id: 3,
+                name: "Mike Johnson",
+                subject: "Financial Aid Question",
+                status: "rejected",
+                timestamp: new Date().getTime() - 1000 * 60 * 60 * 24
+            }
+        ];
+
+        function getUrgencyColor(timestamp) {
+            const now = new Date().getTime();
+            const hoursDiff = (now - timestamp) / (1000 * 60 * 60);
+            const value = Math.min(hoursDiff / 24, 1);
+            const red = Math.floor(255 * value);
+            const green = Math.floor(255 * (1 - value));
+            return `rgba(${red}, ${green}, 50, 0.1)`;
+        }
+
+        function getTimeAgo(timestamp) {
+            const now = new Date().getTime();
+            const diff = now - timestamp;
+            
+            const minutes = Math.floor(diff / (1000 * 60));
+            const hours = Math.floor(diff / (1000 * 60 * 60));
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            
+            if (minutes < 60) return `${minutes} minutes ago`;
+            if (hours < 24) return `${hours} hours ago`;
+            return `${days} days ago`;
+        }
+
+        function renderConcerns(searchQuery = '') {
+            const inboxElement = document.getElementById('inbox');
+            const filteredConcerns = concerns.filter(concern =>
+                concern.subject.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                concern.name.toLowerCase().includes(searchQuery.toLowerCase())
+            );
+
+            inboxElement.innerHTML = filteredConcerns.map(concern => `
+                <div class="concern-item" 
+                     style="background-color: ${getUrgencyColor(concern.timestamp)}">
+                    <i data-feather="user"></i>
+                    <div class="concern-content">
+                        <div class="concern-header">
+                            <h3 class="concern-subject">${concern.subject}</h3>
+                            <span class="status-badge status-${concern.status}">${concern.status}</span>
+                        </div>
+                        <p>From: ${concern.name}</p>
+                        <p>${getTimeAgo(concern.timestamp)}</p>
+                    </div>
+                </div>
+            `).join('');
+            
+            feather.replace();
+        }
+
+        function filterConcerns(query) {
+            renderConcerns(query);
+        }
+
+        // Initial render
+        renderConcerns();
+
+        // Handle window resize
+        window.addEventListener('resize', () => {
+            if (window.innerWidth > 768) {
+                document.getElementById('sidebar-overlay').classList.remove('active');
+                document.getElementById('sidebar').classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>

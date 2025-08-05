@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="./css/style.css">
+    <title>ICCT Colleges</title>
+</head>
+
+<body>
+       <div class="logo-container">
+          <img src="logo.jpg" alt="Logo">
+       </div>
+           <!-- Social Media Links -->
+    <div class="social-media">
+        <div class="logo-item">
+            <a href="https://www.facebook.com/IM4ICCT?mibextid=ZbWKwL" class="icon"><i class="fa-brands fa-facebook-f"></i>
+                <span class="logo-caption">Main</span></a>
+        </div>
+        <div class="logo-item">
+            <a href="https://www.facebook.com/profile.php?id=100064153265505&mibextid=ZbWKwL" class="icon"><i class="fa-brands fa-facebook-f"></i>
+                <span class="logo-caption">Antipolo</span></a>
+        </div>
+    </div>
+    <div class="container" id="container">
+        <div class="form-container sign-up">
+            <form action="signup.php" method="POST" class="form">
+                <input type="text" name="name" placeholder="Name" required>
+                <input type="email" name="email" placeholder="Email" required>
+                <input type="text" name="student_id" placeholder="Student ID" required>
+                <input type="password" name="password" placeholder="Create Password" required>
+                <input type="password" name="confirm_password" placeholder="Confirm Password" required>
+                <button type="submit">Sign Up</button>
+            </form>
+            
+        </div>
+        <div class="form-container sign-in">
+            <form action="signin.php" method="POST">
+                <input type="email" name="email" placeholder="Email" required>
+                <input type="password" name="password" placeholder="Password" required>
+                <button type="submit">Sign In</button>
+            </form>
+            
+            <div id="login-error-message" class="error-message"></div>
+        </div>
+        <div class="toggle-container">
+            <div class="toggle">
+                <div class="toggle-panel toggle-left">
+                    <h1>Welcome!</h1>
+                    <p>Already have an account?
+                    Sign In Here:</p>
+                    <button class="hidden" id="login">Sign In</button>
+                </div>
+                <div class="toggle-panel toggle-right">
+                    <h1>Hello Student!</h1>
+                    <p>Don't have an account?
+                    Sign Up Here:</p>
+                    <button class="hidden" id="register">Sign Up</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js" type="module"></script>
+    <script>
+        // sliding functionachuchu
+const container = document.getElementById('container');
+const registerBtn = document.getElementById('register');
+const loginBtn = document.getElementById('login');
+
+registerBtn.addEventListener('click', () => {
+    container.classList.add("active");
+});
+
+loginBtn.addEventListener('click', () => {
+    container.classList.remove("active");
+});
+
+    </script>
+</body>
+</html>

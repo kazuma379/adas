@@ -1,0 +1,126 @@
+<?php
+$conn = mysqli_connect("localhost", "username", "password", "database_name");
+
+if (!$conn) {
+    die("Connection failed: " . mysqli_connect_error());
+}
+
+$query = "SELECT * FROM concerns ORDER BY timestamp DESC";
+$result = mysqli_query($conn, $query);
+?>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Concern Inbox</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/feather-icons/4.29.0/feather.min.js"></script>
+    <!-- Previous CSS styles remain the same -->
+</head>
+<body>
+    <div class="container">
+        <div class="sidebar-overlay" id="sidebar-overlay" onclick="toggleSidebar()"></div>
+        <div class="sidebar" id="sidebar">
+            <button class="sidebar-toggle" onclick="toggleSidebar()" title="Toggle Sidebar">
+                <i data-feather="chevron-left" id="toggle-icon"></i>
+            </button>
+            <div class="logo"></div>
+            <nav>
+                <button class="nav-button">
+                    <i data-feather="bell"></i> Inbox
+                </button>
+            </nav>
+        </div>
+
+        <div class="main-content" id="main-content">
+            <div class="top-bar">
+                <div class="search-box">
+                    <i data-feather="search"></i>
+                    <input type="text" placeholder="Search concerns..." onkeyup="searchConcerns(this.value)">
+                </div>
+                <div class="user-info">
+                    <div class="user-avatar">
+                        <i data-feather="user" size="20"></i>
+                    </div>
+                    <div class="user-details">
+                        <?php
+                        // Fetch admin info from session
+                        session_start();
+                        echo "<span class='user-name'>" . htmlspecialchars($_SESSION['admin_name']) . "</span>";
+                        echo "<span class='user-role'>Administrator</span>";
+                        ?>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-area">
+                <div id="inbox" class="concerns-list">
+                    <?php
+                    while ($row = mysqli_fetch_assoc($result)) {
+                        $timeAgo = strtotime($row['timestamp']);
+                        echo "<div class='concern-item' data-id='" . $row['id'] . "'>";
+                        echo "<i data-feather='user'></i>";
+                        echo "<div class='concern-content'>";
+                        echo "<div class='concern-header'>";
+                        echo "<h3 class='concern-subject'>" . htmlspecialchars($row['subject']) . "</h3>";
+                        echo "<span class='status-badge status-" . $row['status'] . "'>" . $row['status'] . "</span>";
+                        echo "</div>";
+                        echo "<p>From: " . htmlspecialchars($row['student_name']) . "</p>";
+                        echo "<p>" . timeAgo($timeAgo) . "</p>";
+                        echo "</div></div>";
+                    }
+                    ?>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        feather.replace();
+
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('sidebar-overlay');
+            const toggleIcon = document.getElementById('toggle-icon');
+            
+            sidebar.classList.toggle('active');
+            overlay.classList.toggle('active');
+            
+            toggleIcon.setAttribute('data-feather', 
+                sidebar.classList.contains('active') ? 'chevron-left' : 'chevron-right'
+            );
+            
+            feather.replace();
+        }
+
+        function searchConcerns(query) {
+            fetch(`search_concerns.php?q=${encodeURIComponent(query)}`)
+                .then(response => response.json())
+                .then(concerns => {
+                    document.getElementById('inbox').innerHTML = concerns.map(concern => `
+                        <div class="concern-item" data-id="${concern.id}">
+                            <i data-feather="user"></i>
+                            <div class="concern-content">
+                                <div class="concern-header">
+                                    <h3 class="concern-subject">${concern.subject}</h3>
+                                    <span class="status-badge status-${concern.status}">${concern.status}</span>
+                                </div>
+                                <p>From: ${concern.student_name}</p>
+                                <p>${concern.time_ago}</p>
+                            </div>
+                        </div>
+                    `).join('');
+                    feather.replace();
+                });
+        }
+
+        window.addEventListener('resize', () => {
+            if (window.innerWidth > 768) {
+                document.getElementById('sidebar-overlay').classList.remove('active');
+                document.getElementById('sidebar').classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,413 @@
+    @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap');
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Montserrat', sans-serif;
+    }
+
+    body {
+        background-color: #ffffff; /* Replace with your image path */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        height: 100vh;
+        margin-bottom: 45px;
+        padding: 0;
+    }
+
+    span {
+        color: #ffffff;
+    }
+    a {
+        text-decoration: none;
+    }
+
+    .form-container h1 {
+        color: rgba(0, 61, 115, 1);
+    }  
+
+    .notice {
+        padding: 10px;
+        margin: 10px 0;
+        border-radius: 5px;
+        font-weight: bold;
+        text-align: center;
+    }
+
+    .success {
+        background-color: rgba(0, 61, 115, 1);
+        color: white;
+    }
+
+    .error {
+        background-color: #f44336;
+        color: white;
+    }
+
+    .logo-container {
+        position: absolute; /* Position relative to the viewport */
+        top: 20px; /* Adjust distance from the top */
+        left: 20px; /* Adjust distance from the right */
+        z-index: 1000; /* Ensure it stays on top of other elements */
+    }
+
+    .logo-container img {
+        width: 70px; /* Adjust the width of the logo */
+        height: 70px; /* Maintain the aspect ratio */
+        cursor: pointer; /* Add a pointer cursor for interactivity */
+    }
+    .social-media {
+        display: flex;
+        flex-direction: row;
+        justify-content: flex-start;
+        color: rgba(0, 61, 115, 1);
+        align-items: center;
+        position: absolute;
+        bottom: 10px;
+        left: 10px;
+        gap: 20px;
+        z-index: 1000; /* Ensures these logos are above the other elements */
+    }
+
+    .logo-item {
+        text-align: center;
+        position: relative;
+    }
+    .social-media .logo-item .icon {
+        color: rgba(0, 61, 115, 1); /* Change to the desired color */
+    }
+
+    .social-media .logo-item .icon:hover {
+        color: rgba(0, 61, 115, 1); /* Change color on hover if needed */
+    }
+
+    .logo-item:nth-child(2) {
+        z-index: 1; /* Lower stacking order for the second logo */
+    }
+
+    .container {
+        background-color: rgba(0, 61, 115, 1); /* Transparent background */
+    /*   backdrop-filter: blur(10px); /* Strong blur effect */
+    /*  -webkit-backdrop-filter: blur(15px); /* Safari support */
+        border-radius: 30px;
+        border: solid 1px rgba(0, 61, 115, 1) ;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        position: relative;
+        overflow: hidden;
+        width: 768px;
+        max-width: 100%;
+        min-height: 480px;
+    }
+
+    .container p {
+        font-size: 14px;
+        line-height: 20px;
+        letter-spacing: 0.3px;
+        margin: 20px 0;
+        color: #ffffff; /* Ensure text is visible */
+    }
+
+    .container span {
+        font-size: 12px;
+        color: #ffffff; /* Ensure text is visible */
+    }
+
+    .container a {
+        color: #ffffff;
+        font-size: 13px;
+        text-decoration: none;
+        margin: 15px 0 10px;
+    }
+
+    .container button {
+        background-color: rgba(0, 61, 115, 1); /* Transparent button */
+        color: #ffffff;
+        font-size: 12px;
+        padding: 10px 45px;
+        border: 1px solid #ffffff;
+        border-radius: 8px;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+        margin-top: 10px;
+        cursor: pointer;
+        opacity: 0.9; /* Button transparency */
+        transition: background-color 0.3s ease;
+    }
+
+    .container button.hidden {
+        background-color: transparent;
+        border-color: #fff;
+    }
+
+    .container button:hover {
+        background-color: rgba(23, 101, 227, 0.8); /* Slightly darker on hover */
+    }
+
+    .container form {
+        background-color: #ffffff; /* Transparent form */    
+    /* backdrop-filter: blur(5px); /* Blur effect for the form */
+    /*   -webkit-backdrop-filter: blur(5px); /* Safari support */
+        border-radius: 4px;
+        padding: 20px 40px;
+    /* box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); /* Light shadow */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        height: 100%;
+    /*  opacity: 0.9; /* Slight transparency */
+    }
+
+    .container input {
+        background-color: #ffffff; /* Light gray with transparency */
+        color: #000000;
+        border: solid 1px rgba(0, 61, 115, 1);
+        margin: 8px 0;
+        padding: 10px 15px;
+        font-size: 13px;
+        border-radius: 8px;
+        width: 100%;
+        outline: none;
+        color: #000; /* Text color */
+    /* opacity: 0.9; /* Input transparency */
+        transition: all 0.3s ease-in-out; /* Smooth hover effect */
+        box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1); /* Light shadow */
+    }
+
+    /* Hover effect for inputs */
+    .container input:hover {
+        background-color: rgba(255, 255, 255, 0.7); /* Slightly brighter on hover */
+        border-color: rgba(23, 101, 227, 0.8); /* Add border color on hover */
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Deeper shadow */
+    }
+
+    /* Focus effect for inputs */
+    .container input:focus {
+        background-color: rgba(255, 255, 255, 0.9); /* Almost opaque for focus */
+        border: 1px solid #1765e3; /* Solid focus color */
+        outline: none; /* Remove default outline */
+        box-shadow: 0 6px 12px rgba(23, 101, 227, 0.4); /* Highlighted shadow */
+    }
+
+    .form-container {
+        position: absolute;
+        top: 0;
+        height: 100%;
+        transition: all 0.6s ease-in-out;
+    }
+
+    .header {
+        margin-bottom: 45px;
+        width: 100%; /* Make it span full width */
+        background-color: rgba(0, 61, 115, 1); /* Blue background */
+        color: #ffffff; /* White text color */
+        padding: 40px 0; /* Add some padding for height */
+        text-align: center; /* Center the text *//* Remove default margins */
+        box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.2); /* Optional shadow for design */
+    }
+
+
+    .headerta {
+        background-color: rgba(0, 61, 115, 1);
+        z-index: 1000;
+    }
+
+    .sign-in {
+        left: 0;
+        width: 50%;
+        z-index: 2;
+    }
+
+    .container form::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        border-radius: inherit; /* Match the border-radius of the form */
+        background: inherit; /* Use the same background as the form */
+        filter: blur(17px); /* Apply blur effect */
+        z-index: -1; /* Place it behind the form content */
+    }
+    .container.active .sign-in {
+        transform: translateX(100%);
+    }
+
+    .sign-up {
+        left: 0;
+        width: 50%;
+        opacity: 0;
+        z-index: 1;
+    }
+
+    /* Default state: hidden for inactive forms */
+    .sign-up,
+    .sign-in {
+        opacity: 0; /* Make the form invisible */
+        visibility: hidden; /* Prevent interaction */
+        transform: translateX(-50%); /* Move it out of view */
+        transition: all 0.6s ease-in-out; /* Smooth transition */
+    }
+
+    /* Active state: visible for the active form */
+    .container.active .sign-up {
+        opacity: 1; /* Make the form visible */
+        visibility: visible; /* Allow interaction */
+        transform: translateX(0); /* Reset its position */
+    }
+
+    .container.active .sign-in {
+        opacity: 0; /* Make the form invisible */
+        visibility: hidden; /* Prevent interaction */
+        transform: translateX(50%); /* Move it out of view */
+    }
+
+    /* Non-active forms revert to default */
+    .container:not(.active) .sign-up {
+        opacity: 0;
+        visibility: hidden;
+        transform: translateX(-50%);
+    }
+
+    .container:not(.active) .sign-in {
+        opacity: 1;
+        visibility: visible;
+        transform: translateX(0);
+    }
+
+    .container.active .sign-up {
+        transform: translateX(100%);
+        opacity: 1;
+        z-index: 5;
+        animation: move 0.6s;
+    }
+
+    .password-container input::before{
+        width: 100%;
+        height: 100%;
+        padding: 0;
+        position: absolute;
+    }
+
+    .password-container {
+        display: flex;
+        align-items: center;
+        margin: 8px 0;
+    }
+
+    .password-container input {
+        flex: 1;
+        width: 100;        
+        padding: 10px;
+        font-size: 14px;
+        border: 1px solid rgba(255, 255, 255, 0.5);
+        background-color: #ffffff;
+    /*   backdrop-filter: blur(5px); */
+        color: #000000;
+        border-radius: 6px 0 0 8px;
+        outline: none;
+    }
+
+    .password-container .show-password {
+        background-color: rgba(255, 255, 255, 0.7); /* Transparent background */
+    /*    backdrop-filter: blur(5px); /* Blur effect */
+        border: 1px solid rgba(255, 255, 255, 0.5); /* Transparent border */
+        height: 70%; /* Full height */
+        margin-bottom: 10px;
+        padding: 5px 10px; /* Adjusted padding */
+        font-size: 12px; /* Smaller font size */
+        color: #000000; /* Button text color */
+        cursor: pointer;
+        border-radius: 0 8px 8px 0; /* Rounded corners for the right side */
+        transition: background-color 0.3s ease, border-color 0.3s ease;
+    }
+
+    .password-container .show-password:hover {
+        background-color: rgba(255, 255, 255, 0.3);
+        border-color: rgba(255, 255, 255, 0.7);
+    }
+
+    @keyframes move {
+        0%, 49.99% {
+            opacity: 0;
+            z-index: 1;
+        }
+        50%, 100% {
+            opacity: 1;
+            z-index: 5;
+        }
+    }
+
+    .toggle-container {
+        position: absolute;
+        top: 0;
+        left: 50%;
+        width: 50%;
+        height: 100%;
+        overflow: hidden;
+        transition: all 0.6s ease-in-out;
+        border-radius: 0 0 0 0;
+        z-index: 1000;
+    }
+
+    .container.active .toggle-container {
+        transform: translateX(-100%);
+        border-radius: 0 0 0 0;
+    }
+
+    .toggle {
+        background-color: rgba(14, 14, 23, 0.37); /* Transparent toggle background */
+    /*  backdrop-filter: blur(15px);
+        -webkit-backdrop-filter: blur(15px); */
+        color: #000;
+        position: relative;
+        left: -100%;
+        height: 100%;
+        width: 200%;
+        transform: translateX(0);
+        transition: all 0.6s ease-in-out;
+    }
+
+    .container.active .toggle {
+        transform: translateX(50%);
+    }
+
+    .toggle-panel {
+        position: absolute;
+        width: 50%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        padding: 0 30px;
+        text-align: center;
+        top: 0;
+        transform: translateX(0);
+        transition: all 0.6s ease-in-out;
+    }
+    .toggle-panel h1{
+        color: #ffffff;
+    }
+
+    .toggle-left {
+        transform: translateX(-200%);
+    }
+
+    .container.active .toggle-left {
+        transform: translateX(0);
+    }
+
+    .toggle-right {
+        right: 0;
+        transform: translateX(0);
+    }
+
+    .container.active .toggle-right {
+        transform: translateX(200%);
+    }
